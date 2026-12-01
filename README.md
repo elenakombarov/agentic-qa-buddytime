@@ -2,6 +2,30 @@
 
 BuddyTime is the app under test: see when your kids' friends are free, and book a playdate in three taps. Stories live in Jira project **AQPBT**. Feature pages live in Confluence space **AQPBT**.
 
+## Portfolio overview
+
+Practicum portfolio for Senior QA Analyst and QA Engineer roles: the Playwright suite, page objects, observed API catalog, and agent workflow for BuddyTime. Parents use the app to see when children's friends are free and book a playdate. This repository is training work, separate from commercial employment, and it does not include the BuddyTime product source. The overview matches `main`. Scheduled headless generation is the `p28-headless-generation` branch.
+
+### Project purpose
+
+Check signed-in family flows and HTTP contracts observed against the running app. Agents extend the suite from a Jira story and its Confluence page. A human approves every merge.
+
+### Tech stack
+
+Playwright Test 1.63, TypeScript, Node.js 20, and GitHub Actions. Faker supplies unique test data. Cursor rules, skills, agents, and fail-closed hooks govern edits. Jira, Confluence, and GitHub connect in Cursor settings. Playwright MCP is in `.cursor/mcp.json`.
+
+### Testing coverage
+
+`setup` saves a signed-in session for the main family and, when both alternate credentials are set, a second family. `app` covers the create-community form, an unsaved profile family name, a dashboard child created through the API and then removed, and teardown of tracked records. `api` covers catalogued reads for profile, connections, availability, playdates, matches, communities, and events, plus child create with cleanup and child delete by the other family or with no token. Each test carries one of `@smoke`, `@sanity`, `@regression`, `@api`, `@e2e`, or `@destructive`.
+
+### Agentic QA capabilities
+
+On `main`, the workflow writes a Gherkin plan from one story, implements UI specs or API specs limited to the catalog, and tears down records it creates. It can charter exploration. A failed run is triaged from artifacts and scored `act`, `escalate`, or `inconclusive`. Locator repair and Jira bug filing run only after that decision allows them.
+
+### CI/CD and quality controls
+
+Push runs sanity, a pull request runs smoke, and a manual run executes the full suite. The API project runs on all three. HTML reports are kept for 30 days. Hooks block weakened assertions, constitution violations in tests and pages, unapproved heal edits and pull requests, unapproved Jira bugs, and approval files written by an agent.
+
 ## Prerequisites
 
 - Node.js 20 or newer
